@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Yoga Learn More</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    .content {
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <h2>Learn Yoga</h2>
+
+  <!-- First Dropdown: Topics -->
+  <label for="topic">Choose a topic:</label>
+  <select id="topic" onchange="showTopic()">
+    <option value="">-- Select --</option>
+    <option value="what">What is Yoga?</option>
+    <option value="types">Types of Yoga</option>
+    <option value="history">History of Yoga</option>
+  </select>
+
+  
+
+  
+
+  <!-- Content Area -->
+  <div id="content" class="content hidden"></div>
+
+  <script>
+    const contentData = {
+      what: {
+        beginner: "Yoga is a physical, mental, and spiritual practice. For beginners, it's all about basic poses and breathing.",
+        intermediate: "Intermediate yoga includes more complex asanas and controlled breathing techniques.",
+        advanced: "Advanced yoga involves deep meditation, intense poses, and spiritual awakening."
+      },
+      types: {
+        beginner: "Basic types include Hatha and Vinyasa yoga. Start slow and focus on flexibility.",
+        intermediate: "Try Ashtanga or Power Yoga for strength and stamina.",
+        advanced: "Explore Kundalini or Bikram yoga for intense physical and mental challenges."
+      },
+      history: {
+        beginner: "Yoga started in ancient India over 5000 years ago. Initially for meditation.",
+        intermediate: "Yoga evolved through Vedic texts and Patanjali’s Yoga Sutras.",
+        advanced: "Advanced historical study involves tantric traditions and global spread of yoga culture."
+      }
+    };
+
+    function showTopic() {
+      const topic = document.getElementById("topic").value;
+      const levelSelect = document.getElementById("levelSelect");
+      const contentDiv = document.getElementById("content");
+      
+      if (topic) {
+        levelSelect.classList.remove("hidden");
+        contentDiv.classList.add("hidden");
+        document.getElementById("level").value = ""; // reset level selection
+      } else {
+        levelSelect.classList.add("hidden");
+        contentDiv.classList.add("hidden");
+      }
+    }
+
+    function showContent() {
+      const topic = document.getElementById("topic").value;
+      const level = document.getElementById("level").value;
+      const contentDiv = document.getElementById("content");
+
+      if (topic && level) {
+        contentDiv.innerHTML = contentData[topic][level];
+        contentDiv.classList.remove("hidden");
+      } else {
+        contentDiv.classList.add("hidden");
+      }
+    }
+  </script>
+
+</body>
+</html
